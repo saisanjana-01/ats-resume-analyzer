@@ -1,0 +1,32 @@
+[project]
+name = "ats_resume_analyzer"
+version = "0.1.0"
+description = "ats_resume_analyzer using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[file-processing,gemini,google-genai,litellm,tools]>=1.15.51,<2.0.0",
+    "pypdf>=6.21.4",
+    "python-docx>=1.2.0",
+    "python-dotenv>=1.2.4",
+    "streamlit>=1.65.0",
+]
+
+[project.scripts]
+ats_resume_analyzer = "ats_resume_analyzer.main:run"
+run_crew = "ats_resume_analyzer.main:run"
+train = "ats_resume_analyzer.main:train"
+replay = "ats_resume_analyzer.main:replay"
+test = "ats_resume_analyzer.main:test"
+run_with_trigger = "ats_resume_analyzer.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
+project_id = "d2742fc2-c0ca-4578-91c9-05cc70d11305"
+
+[tool.uv]
+override-dependencies = ["filelock>=4.2.1,<5; python_version >= '3.11'", "filelock<4; python_version < '3.11'"]

@@ -1,0 +1,23 @@
+---
+extract_resume_content:
+  description: Extract the resume content for analysis. If {resume_file_path} is provided
+    (not empty), use the FileReadTool to read the file at that path. If {resume_text}
+    is provided instead, use it directly as the resume content. Return the full, clean
+    resume text without any modifications.
+  expected_output: The complete resume content as plain text, ready for ATS analysis.
+  agent: resume_content_extractor
+ats_resume_analysis:
+  description: |-
+    Analyze the extracted resume content and generate a comprehensive ATS analysis report. Your analysis must cover:
+    1. **Key Skills** — List all technical and soft skills identified in the resume.
+    2. **Missing Skills** — Recommend commonly expected skills that are absent.
+    3. **Strengths** — Highlight what the resume does well from an ATS and recruiter perspective.
+    4. **Weaknesses** — Point out issues that may hurt the resume's ATS performance.
+    5. **ATS Compatibility Score** — Provide a score from 0 to 100 with a clear justification.
+    6. **Actionable Improvement Suggestions** — Give specific, concrete steps the candidate can take to improve their resume.
+  expected_output: 'A well-structured markdown report with clearly labeled sections:
+    Key Skills, Missing Skills, Strengths, Weaknesses, ATS Compatibility Score (with
+    justification), and Actionable Improvement Suggestions.'
+  agent: ats_resume_analysis_expert
+  context:
+  - extract_resume_content
